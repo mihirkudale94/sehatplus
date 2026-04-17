@@ -77,7 +77,7 @@ const About = () => {
 
       {/* ── Hero ─────────────────────────────────────────── */}
       <section className="pt-32 pb-20 lg:pt-40 lg:pb-28">
-        <div className="container mx-auto px-6 lg:px-12">
+        <div className="w-full max-w-7xl mx-auto px-6 lg:px-12">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
             {/* Image */}
@@ -135,7 +135,7 @@ const About = () => {
 
       {/* ── Credentials & Expertise ───────────────────────── */}
       <section className="py-20 lg:py-28 bg-primary/5">
-        <div className="container mx-auto px-6 lg:px-12">
+        <div className="w-full max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -175,7 +175,7 @@ const About = () => {
 
       {/* ── The Journey ──────────────────────────────────── */}
       <section className="py-20 lg:py-28">
-        <div className="container mx-auto px-6 lg:px-12">
+        <div className="w-full max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -211,7 +211,7 @@ const About = () => {
 
       {/* ── My Philosophy ────────────────────────────────── */}
       <section className="py-20 lg:py-28 bg-primary/5">
-        <div className="container mx-auto px-6 lg:px-12">
+        <div className="w-full max-w-7xl mx-auto px-6 lg:px-12">
           <div className="max-w-4xl mx-auto text-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -246,7 +246,7 @@ const About = () => {
 
       {/* ── CTA ──────────────────────────────────────────── */}
       <section className="py-20 lg:py-28">
-        <div className="container mx-auto px-6 lg:px-12">
+        <div className="w-full max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

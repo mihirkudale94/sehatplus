@@ -28,7 +28,7 @@ const steps = [
 const Method = () => {
   return (
     <section className="py-24 bg-muted/50" id="method">
-      <div className="container mx-auto px-6 text-center">
+      <div className="w-full max-w-7xl mx-auto px-6 text-center">
         <SectionHeader 
           subtitle="Our Proven Approach" 
           title="How We Transform Your Health"

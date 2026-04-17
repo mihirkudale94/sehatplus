@@ -59,7 +59,7 @@ const SehatMethod = () => {
 
   return (
     <section id="method" className="py-16 md:py-24 bg-background">
-      <div className="container mx-auto px-6">
+      <div className="w-full max-w-7xl mx-auto px-6">
 
         {/* Header */}
         <motion.div

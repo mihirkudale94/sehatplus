@@ -24,7 +24,7 @@ const testimonials = [
 const Testimonials = () => {
   return (
     <section className="py-24 bg-white" id="testimonials">
-      <div className="container mx-auto px-6">
+      <div className="w-full max-w-7xl mx-auto px-6">
         <SectionHeader 
           subtitle="Client Success" 
           title="Clinical Impact & Transformative Journeys" 

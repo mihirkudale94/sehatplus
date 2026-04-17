@@ -18,7 +18,7 @@ const Hero = () => {
       } else {
         clearInterval(interval);
       }
-    }, 120);
+    }, 45);
 
     return () => clearInterval(interval);
   }, []);
@@ -39,7 +39,7 @@ const Hero = () => {
       />
       <div className="absolute inset-0 z-1 w-full h-full bg-background/80" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="w-full max-w-7xl mx-auto px-6 relative z-10">
         <div className="max-w-4xl space-y-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -47,7 +47,7 @@ const Hero = () => {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="space-y-6"
           >
-            <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-[96px] font-serif text-charcoal leading-[1.1] tracking-tight relative">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-[96px] font-serif font-medium text-charcoal leading-[1.1] tracking-normal relative">
               {/* Invisible placeholder to prevent layout shift */}
               <span className="invisible">
                 Clinically guided <br className="hidden md:block" />

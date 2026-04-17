@@ -99,7 +99,7 @@ const ServicesGrid = () => {
 
   return (
     <section className="py-24 bg-background" id="services">
-      <div className="container mx-auto px-6 max-w-6xl">
+      <div className="w-full max-w-7xl mx-auto px-6 max-w-6xl">
 
         {/* Header */}
         <motion.div

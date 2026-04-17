@@ -64,7 +64,7 @@ const Academia = () => {
 
       {/* ── Hero ─────────────────────────────────────────── */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-gradient-to-b from-muted/50 to-background">
-        <div className="container mx-auto px-6 lg:px-12">
+        <div className="w-full max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -85,7 +85,7 @@ const Academia = () => {
 
       {/* ── Sticky Tab Bar ───────────────────────────────── */}
       <section className="sticky top-16 z-30 bg-background/95 backdrop-blur-sm border-b border-charcoal/10">
-        <div className="container mx-auto px-6 lg:px-12">
+        <div className="w-full max-w-7xl mx-auto px-6 lg:px-12">
           <div className="relative">
             <div className="flex overflow-x-auto gap-2 py-4 scrollbar-hide snap-x snap-mandatory">
               {tabs.map((tab) => {
@@ -115,7 +115,7 @@ const Academia = () => {
 
       {/* ── Tab Content ──────────────────────────────────── */}
       <section className="pt-8 pb-16 md:pb-24">
-        <div className="container mx-auto px-6 lg:px-12">
+        <div className="w-full max-w-7xl mx-auto px-6 lg:px-12">
 
           {/* INSIGHTS */}
           {activeTab === 'insights' && (
@@ -289,7 +289,7 @@ const Academia = () => {
 
       {/* ── CTA ──────────────────────────────────────────── */}
       <section className="py-16 bg-muted/30">
-        <div className="container mx-auto px-6 lg:px-12 text-center">
+        <div className="w-full max-w-7xl mx-auto px-6 lg:px-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

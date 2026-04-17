@@ -156,7 +156,7 @@ const StatsBar = () => {
 
   return (
     <section ref={ref} className="py-12 border-y border-charcoal/10 bg-muted/20">
-      <div className="container mx-auto px-6 lg:px-12">
+      <div className="w-full max-w-7xl mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {stats.map((s, i) => {
             const Icon = s.icon;
@@ -196,7 +196,7 @@ const Transformations = () => {
 
       {/* ── Hero ─────────────────────────────────────────── */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-gradient-to-b from-muted/50 to-background">
-        <div className="container mx-auto px-6 lg:px-12">
+        <div className="w-full max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -240,7 +240,7 @@ const Transformations = () => {
 
       {/* ── Patient Journeys ─────────────────────────────── */}
       <section className="py-20 md:py-28">
-        <div className="container mx-auto px-6 lg:px-12">
+        <div className="w-full max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -365,7 +365,7 @@ const Transformations = () => {
 
       {/* ── Before & After Gallery ───────────────────────────── */}
       <section className="py-20 md:py-28 bg-muted/10">
-        <div className="container mx-auto px-6 lg:px-12">
+        <div className="w-full max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -413,7 +413,7 @@ const Transformations = () => {
 
       {/* ── Words of Trust ───────────────────────────────── */}
       <section className="py-20 md:py-28 bg-muted/30">
-        <div className="container mx-auto px-6 lg:px-12">
+        <div className="w-full max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -464,7 +464,7 @@ const Transformations = () => {
 
       {/* ── CTA ──────────────────────────────────────────── */}
       <section className="py-20 bg-gradient-to-b from-background to-muted/30">
-        <div className="container mx-auto px-6 lg:px-12 text-center">
+        <div className="w-full max-w-7xl mx-auto px-6 lg:px-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

@@ -71,7 +71,7 @@ const FAQ = () => {
 
   return (
     <section className="py-20 lg:py-28 bg-background">
-      <div className="container mx-auto px-6 max-w-6xl">
+      <div className="w-full max-w-7xl mx-auto px-6 max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
 
           {/* Left */}

@@ -44,7 +44,7 @@ const InsightsArticles = () => {
 
   return (
     <section className="py-24 bg-background">
-      <div className="container mx-auto px-6 max-w-6xl">
+      <div className="w-full max-w-7xl mx-auto px-6 max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -24,7 +24,7 @@ const Footer = () => {
 
   return (
     <footer className="bg-background border-t border-charcoal/8">
-      <div className="container mx-auto px-6 max-w-6xl py-16">
+      <div className="w-full max-w-7xl mx-auto px-6 max-w-6xl py-16">
 
         {/* Main footer grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">

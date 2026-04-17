@@ -27,7 +27,7 @@ const NewsletterSignup = () => {
 
   return (
     <section className="py-20 lg:py-24 bg-primary/5">
-      <div className="container mx-auto px-6 max-w-3xl text-center">
+      <div className="w-full max-w-7xl mx-auto px-6 max-w-3xl text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

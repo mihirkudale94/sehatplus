@@ -188,7 +188,7 @@ const BMICalculator = () => {
 
   return (
     <section className="py-20 lg:py-28 bg-background">
-      <div className="container mx-auto px-6 max-w-5xl">
+      <div className="w-full max-w-7xl mx-auto px-6 max-w-5xl">
 
         {/* Header */}
         <motion.div

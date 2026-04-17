@@ -185,7 +185,7 @@ const TransformationStories = () => {
   return (
     <section className="relative py-24 bg-background border-t border-charcoal/5 overflow-hidden">
       <AnimatedLines />
-      <div className="relative z-10 container mx-auto px-6 max-w-6xl">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 max-w-6xl">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
