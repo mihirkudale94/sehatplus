@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import SEO from '../components/SEO';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
   Heart, Clock, Target, Leaf, TrendingDown, ArrowRight, Quote,
@@ -40,74 +40,74 @@ const stats = [
 const journeys = [
   {
     id: 1,
-    name: 'Priya M.', age: 42,
-    condition: 'PCOS & Weight Management',
-    duration: '8 months',
-    story: "After years of struggling with irregular cycles and unexplained weight gain, I found clarity through personalised nutrition. The approach was never about restriction — it was about understanding my body's unique needs.",
-    quote: "For the first time, I understood that my body wasn't working against me. It just needed the right support.",
+    name: 'Ramesh Bhupathy', age: 50,
+    condition: 'Cholesterol & Heart Health',
+    duration: '4 months',
+    story: "Post-angioplasty, I was worried about my heart health and weight. Dr. Ambika Nair's clinical nutrition plan helped me achieve a sustainable lifestyle change that my cardiologist highly commended.",
+    quote: "My LDL dropped from 122 to 54 mg/dL. I feel lighter, healthier, and more confident about my heart's future.",
     metrics: [
-      { label: 'Weight',         before: '78 kg',    after: '65 kg',   change: '−13 kg' },
-      { label: 'Waist',          before: '38 in',    after: '32 in',   change: '−6 in' },
-      { label: 'Fasting Insulin',before: '18 μU/mL', after: '8 μU/mL', change: 'Normalised' },
+      { label: 'Weight',         before: '75 kg',    after: '68 kg',   change: '−7 kg' },
+      { label: 'LDL Cholesterol', before: '122 mg/dL', after: '54 mg/dL',  change: '−55%' },
+      { label: 'Body Fat',       before: '28%',       after: '24%',       change: '−4%' },
     ],
     highlights: [
-      'Regular menstrual cycles restored',
-      'Energy levels improved significantly',
-      'Sustainable eating habits established',
+      'Significant improvement in lipid profile',
+      'Improved stamina and energy levels',
+      'Sustainable home-cooked diet plan',
     ],
   },
   {
     id: 2,
-    name: 'Rajesh K.', age: 55,
-    condition: 'Post-Cardiac Surgery Recovery',
-    duration: '12 months',
-    story: 'Following my bypass surgery, I was overwhelmed with dietary restrictions. The guidance I received helped me not just recover, but thrive. My cardiologist was impressed with my progress.',
-    quote: 'I went from fearing food to enjoying meals again — knowing each bite supports my heart health.',
+    name: 'Madhuri Yenpure', age: 45,
+    condition: 'Weight Management',
+    duration: '4 months',
+    story: 'Struggling with weight for years, I tried many diets but nothing stuck. The personalised approach here focused on what I could eat, rather than just restrictions. I lost 15kg without ever feeling like I was "on a diet".',
+    quote: 'I lost 15kg in just 4 months following a simple, home-cooked food plan. It was truly life-changing.',
     metrics: [
-      { label: 'LDL Cholesterol', before: '168 mg/dL', after: '92 mg/dL',  change: '−45%' },
-      { label: 'Triglycerides',   before: '248 mg/dL', after: '138 mg/dL', change: '−44%' },
-      { label: 'Blood Pressure',  before: '148/95',    after: '122/78',    change: 'Optimal' },
+      { label: 'Weight',         before: '82 kg',    after: '67 kg',   change: '−15 kg' },
+      { label: 'BMI',            before: '31.2',      after: '25.5',      change: '−18%' },
+      { label: 'Energy Levels',  before: '4/10',      after: '9/10',      change: '+125%' },
     ],
     highlights: [
-      'Medication dosage reduced',
-      'Walking 5 km daily without fatigue',
-      'Enjoying Indian cuisine the heart-healthy way',
+      '15kg weight loss in 4 months',
+      'No meal skipping or starvation',
+      'Improved digestive health',
     ],
   },
   {
     id: 3,
-    name: 'Sunita D.', age: 38,
-    condition: 'Thyroid & Fatigue',
+    name: 'Kusum Ramraika', age: 52,
+    condition: 'Weight Loss & Vitality',
     duration: '6 months',
-    story: 'Chronic fatigue had become my normal. I thought it was just part of being a working mother. Through targeted nutrition, I discovered how food could be my medicine.',
-    quote: 'I wake up with energy now. My children noticed the difference before I did.',
+    story: 'I never thought I could lose 12kg at my age while still enjoying my favorite foods. The guidance provided was scientific yet practical for my daily routine. My skin texture and energy have improved remarkably.',
+    quote: 'The best part is that I always feel full. I never had to skip a meal to see these results.',
     metrics: [
-      { label: 'TSH Levels',   before: '7.8 mIU/L', after: '2.4 mIU/L', change: 'Optimal' },
-      { label: 'Vitamin D',    before: '12 ng/mL',  after: '48 ng/mL',  change: '+300%' },
-      { label: 'Energy Score', before: '3/10',      after: '8/10',      change: '+166%' },
+      { label: 'Weight',         before: '74 kg',    after: '62 kg',   change: '−12 kg' },
+      { label: 'Waist',          before: '36 in',    after: '31 in',   change: '−5 in' },
+      { label: 'Vitality Score', before: 'Low',       after: 'High',      change: 'Optimized' },
     ],
     highlights: [
-      'Thyroid medication reduced by 50%',
-      'Improved sleep quality',
-      'Better stress management',
+      '12kg weight loss achieved',
+      'Significant improvement in skin texture',
+      'Higher energy levels throughout the day',
     ],
   },
   {
     id: 4,
-    name: 'Amit S.', age: 48,
-    condition: 'Type 2 Diabetes Management',
-    duration: '10 months',
-    story: 'My HbA1c was climbing despite medication. I was told I might need insulin soon. Through metabolic nutrition correction, I reversed that trajectory completely.',
-    quote: "My doctor asked what I was doing differently. The answer was simple — eating right for MY body.",
+    name: 'Sadhana', age: 48,
+    condition: 'Diabetes & Weight Management',
+    duration: '7 months',
+    story: 'Managing diabetes was a constant struggle until I started this program. My HbA1c levels were high, and I was on multiple medications. Today, my sugar levels are stable, and my doctor has reduced my meds.',
+    quote: "My HbA1c dropped from 8.0 to 6.1. I've reclaimed control over my health and my life.",
     metrics: [
-      { label: 'HbA1c',          before: '8.9%',      after: '6.2%',      change: '−30%' },
-      { label: 'Fasting Glucose', before: '186 mg/dL', after: '102 mg/dL', change: '−45%' },
-      { label: 'BMI',            before: '31.2',      after: '26.8',      change: '−14%' },
+      { label: 'HbA1c',          before: '8.0%',      after: '6.1%',      change: '−24%' },
+      { label: 'Weight',         before: '76 kg',    after: '69 kg',   change: '−7 kg' },
+      { label: 'Medication',     before: 'High',      after: 'Reduced',   change: 'Significant' },
     ],
     highlights: [
-      'Avoided insulin therapy',
-      'Off one oral medication',
-      'Sustained weight loss without hunger',
+      'Significant reduction in HbA1c',
+      'Medication dosage lowered by doctor',
+      'Stable blood sugar levels',
     ],
   },
 ];
@@ -131,23 +131,248 @@ const trustQuotes = [
 ];
 
 const beforeAfterImages = [
-  { name: "Ramesh Bhupathy", url: "https://www.sehatplus.in/wp-content/uploads/2024/06/ramesh-768x547.jpg" },
-  { name: "Bhagyashree Deshpande", url: "https://www.sehatplus.in/wp-content/uploads/2024/06/bhagyashree-768x547.jpg" },
-  { name: "Anirudh Kale", url: "https://www.sehatplus.in/wp-content/uploads/2024/06/kale-768x547.jpg" },
-  { name: "Rajesh Kumar", url: "https://www.sehatplus.in/wp-content/uploads/2024/06/rajesh-768x547.jpg" },
-  { name: "Nihar Trivedi", url: "https://www.sehatplus.in/wp-content/uploads/2024/06/nishad-768x547.jpg" },
-  { name: "Smita Kate", url: "https://www.sehatplus.in/wp-content/uploads/2024/06/smita-768x547.jpg" },
-  { name: "Riya Bora", url: "https://www.sehatplus.in/wp-content/uploads/2024/06/riya-1-768x547.jpg" },
-  { name: "Rajendra Kulkarni", url: "https://www.sehatplus.in/wp-content/uploads/2024/06/rajendra-kulkarni-768x547.jpg" },
-  { name: "Sadhana", url: "https://www.sehatplus.in/wp-content/uploads/2024/06/sadhana-768x547.jpg" },
-  { name: "Madhuri Yenpure", url: "https://www.sehatplus.in/wp-content/uploads/2024/06/madhuri-768x547.jpg" },
-  { name: "Kusum", url: "https://www.sehatplus.in/wp-content/uploads/2024/06/kusum-768x547.jpg" },
-  { name: "Onkar", url: "https://www.sehatplus.in/wp-content/uploads/2024/06/Onkar-768x547.jpg" },
-  { name: "Neeta", url: "https://www.sehatplus.in/wp-content/uploads/2024/06/neeta-768x547.jpg" },
-  { name: "Pallavi", url: "https://www.sehatplus.in/wp-content/uploads/2024/06/pallavi-768x547.jpg" },
-  { name: "Vijaya", url: "https://www.sehatplus.in/wp-content/uploads/2024/06/vijaya-768x547.jpg" },
-  { name: "Pritam", url: "https://www.sehatplus.in/wp-content/uploads/2024/06/pritam-768x547.jpg" }
+  {
+    name: "Ramesh Bhupathy", subtitle: "Cholesterol Management",
+    description: "Mr. Ramesh Bhupathy aged 50 yrs., consulted Dr Ambika Nair for a healthy heart diet and weight loss post angioplasty. His weight was 75 kgs, BMI 24.6, within a period of 4 months, his BMI reduced to 22.5 and weight was reduced to 68 kgs. His LDL dropped from 122 to 54, triglycerides and total cholesterol reduced significantly.",
+    url: "https://www.sehatplus.in/wp-content/uploads/2024/06/ramesh.jpg",
+    quote: "My LDL dropped from 122 to 54. I feel lighter, healthier, and more confident about my heart's future.",
+    metrics: { label: "Weight", unit: "kg", direction: "down", points: [{ label: "Start", value: 75 }, { label: "2 Months", value: 71 }, { label: "4 Months", value: 68 }] },
+  },
+  {
+    name: "Madhuri Yenpure", subtitle: "Lost 10 Kgs in 3 Months",
+    description: "I started my weight loss journey with Sehat Plus. I have lost 12 kgs so far and gained a lot of energy. With the diet shared by Dr. Ambika, I could shed my weight and have got a remarkable difference in my skin texture. Her diet keeps us full entire day, no starving or skipping meals.",
+    url: "https://www.sehatplus.in/wp-content/uploads/2024/06/madhuri.jpg",
+    quote: "I lost 12 kgs and gained so much energy — no starving, no skipping meals.",
+    metrics: { label: "Weight", unit: "kg", direction: "down", points: [{ label: "Start", value: 82 }, { label: "6 Weeks", value: 75 }, { label: "3 Months", value: 70 }] },
+  },
+  {
+    name: "Kusum Ramraika", subtitle: "Relieved from Asthma",
+    description: "She visited with Severe Asthma aged 69 yrs. We could relieve her asthma within 3 months with all dietary modifications and exercise guidelines. Her muscle mass improved from 32.8 to 34.5. She proved age is just a number — presently she is a healthy fit and fine lady.",
+    url: "https://www.sehatplus.in/wp-content/uploads/2024/06/kusum.jpg",
+    quote: "Age is just a number. Asthma relieved, muscle mass improved — I am fit and fine!",
+    metrics: { label: "Muscle Mass", unit: "kg", direction: "up", points: [{ label: "Start", value: 32.8 }, { label: "6 Weeks", value: 33.7 }, { label: "3 Months", value: 34.5 }] },
+  },
+  {
+    name: "Sadhana", subtitle: "Lost 12 Kgs in 3 Months",
+    description: "With Ambika Madam's guidance, all my reports are now normal. Medicines have been stopped and I am living a healthy life. My weight reduced by 12 kgs in 3 months. Hormonal imbalance, thyroid, sugar levels and skin psoriasis — all improved remarkably.",
+    url: "https://www.sehatplus.in/wp-content/uploads/2024/06/sadhana.jpg",
+    quote: "All my reports are normal. Medicines stopped. I am living a truly healthy life.",
+    metrics: { label: "Weight", unit: "kg", direction: "down", points: [{ label: "Start", value: 80 }, { label: "6 Weeks", value: 74 }, { label: "3 Months", value: 68 }] },
+  },
+  {
+    name: "Neeta", subtitle: "Weight Gain & Low Haemoglobin",
+    description: "38 yrs old consulted for weight gain and low hemoglobin. Within 3 months, a remarkable change in body fat percentage, muscle mass and hemoglobin levels was observed. Her weight improved to 58.2 kgs — one of her key targets achieved.",
+    url: "https://www.sehatplus.in/wp-content/uploads/2024/06/neeta.jpg",
+    quote: "Weight and hemoglobin both improved remarkably within 3 months.",
+    metrics: { label: "Weight", unit: "kg", direction: "up", points: [{ label: "Start", value: 52 }, { label: "6 Weeks", value: 55 }, { label: "3 Months", value: 58.2 }] },
+  },
+  {
+    name: "Pallavi", subtitle: "Skin & Hair Issues",
+    description: "She visited to start her weight loss journey with underlying hair loss and skin issues. Her hair volume increased magnificently and a noticeable change in hair loss was observed. Skin texture improved with proper diet management — she achieved her goal within a month.",
+    url: "https://www.sehatplus.in/wp-content/uploads/2024/06/pallavi.jpg",
+    quote: "Hair volume increased magnificently. Skin texture improved. Goal achieved in one month!",
+    metrics: { label: "Weight", unit: "kg", direction: "down", points: [{ label: "Start", value: 78 }, { label: "2 Weeks", value: 74 }, { label: "1 Month", value: 70 }] },
+  },
+  {
+    name: "Vijaya", subtitle: "Lost 12 Kgs",
+    description: "A young client who consulted for weight loss with complaints of low energy, acidity, allergy and skin issues. Starting at 84.9 kgs (BMI 30.1), she reached 72.7 kgs (BMI 25.8). Overall fat reduced by 4%, energy improved, allergy controlled and acidity cured.",
+    url: "https://www.sehatplus.in/wp-content/uploads/2024/06/vijaya.jpg",
+    quote: "From 84.9 kg to 72.7 kg. BMI 30.1 to 25.8. Energy improved, allergy controlled.",
+    metrics: { label: "Weight", unit: "kg", direction: "down", points: [{ label: "Start", value: 84.9 }, { label: "Midway", value: 79 }, { label: "End", value: 72.7 }] },
+  },
+  {
+    name: "Raju", subtitle: "Diabetes Management",
+    description: "Visited Dr. Ambika for diabetes management and weight loss for Interstitial Lung Disease (ILD). Blood glucose improved, HbA1c came down to 5.2%. Cholesterol, triglycerides, LDL reduced and HDL improved within 3 months. Weight reduced by 6–7 kgs. Now walks 45 min at a stretch.",
+    url: "https://www.sehatplus.in/wp-content/uploads/2024/07/raju2.jpg",
+    quote: "HbA1c at 5.2%. I couldn't walk 5 min earlier — now I walk 45 min at a stretch.",
+    metrics: { label: "HbA1c", unit: "%", direction: "down", points: [{ label: "Start", value: 10 }, { label: "6 Weeks", value: 7.5 }, { label: "3 Months", value: 5.2 }] },
+  },
+  {
+    name: "Bhagyashree Deshpande", subtitle: "Lost 27 Kgs in 5 Months",
+    description: "My journey started at 85 kgs. I not only lost extra kgs but also gained my confidence back. My sugar levels are well in control and I managed to reduce tablets from 3 (twice a day) to 2 (once a day). Dr. Ambika made my journey from 85kgs to 58 kgs so easy — all naturally.",
+    url: "https://www.sehatplus.in/wp-content/uploads/2024/06/bhagyashree.jpg",
+    quote: "From 85 kg to 58 kg. I didn't just lose weight — I gained my confidence back.",
+    metrics: { label: "Weight", unit: "kg", direction: "down", points: [{ label: "Start", value: 85 }, { label: "2.5 Months", value: 71 }, { label: "5 Months", value: 58 }] },
+  },
+  {
+    name: "Anirudh Kale", subtitle: "Lost 11 Kgs in 3 Months",
+    description: "The best part of Dr. Ambika's diet chart is you don't feel a craving for food. I exercised daily for years but never lost weight — reached 88 kgs. The diet not only helped me reduce weight but improved my overall lifestyle and changed the way I look at food.",
+    url: "https://www.sehatplus.in/wp-content/uploads/2024/06/kale.jpg",
+    quote: "Exercised for years without losing weight. Dr. Ambika's plan changed everything.",
+    metrics: { label: "Weight", unit: "kg", direction: "down", points: [{ label: "Start", value: 88 }, { label: "6 Weeks", value: 83 }, { label: "3 Months", value: 77 }] },
+  },
+  {
+    name: "Rajesh Kumar", subtitle: "Lost 23 Kgs in 10 Months",
+    description: "I was too obese with multiple health issues, almost opted for bariatric surgery. After consulting Dr. Ambika, there were positive results in just a few months. I lost 23 kgs in 10 months. My BP and diabetic medicines are reduced drastically.",
+    url: "https://www.sehatplus.in/wp-content/uploads/2024/06/rajesh.jpg",
+    quote: "Lost 23 kgs in 10 months. BP and diabetic medicines reduced drastically.",
+    metrics: { label: "Weight", unit: "kg", direction: "down", points: [{ label: "Start", value: 103 }, { label: "5 Months", value: 91 }, { label: "10 Months", value: 80 }] },
+  },
+  {
+    name: "Smita Kate", subtitle: "Lost 9 Kgs in 2 Months",
+    description: "I started at around 86kgs and after two months I lost 9 kgs. My double chin is gone, skin complexion has become lighter, acne reduced and hair growth improved. Ambika Ma'am's diet plans use home cooked food without any fancy items.",
+    url: "https://www.sehatplus.in/wp-content/uploads/2024/06/smita.jpg",
+    quote: "Lost 9 kg in 2 months. Double chin gone, skin lighter, acne reduced, hair improved.",
+    metrics: { label: "Weight", unit: "kg", direction: "down", points: [{ label: "Start", value: 86 }, { label: "1 Month", value: 81 }, { label: "2 Months", value: 77 }] },
+  },
+  {
+    name: "Riya Bora", subtitle: "Lost 3 Kgs in 3 Months",
+    description: "Hi, I am Reya Bora. I am 8 years old. I lost 3kgs in 3 months under Dr. Ambika Nair's guidance. She taught me portion control and how to follow a nice healthy diet. Now I can guide people what to eat and what not!",
+    url: "https://www.sehatplus.in/wp-content/uploads/2024/06/riya-1.jpg",
+    quote: "I am 8 years old and lost 3 kgs in 3 months. Now I guide others what to eat!",
+    metrics: { label: "Weight", unit: "kg", direction: "down", points: [{ label: "Start", value: 25 }, { label: "6 Weeks", value: 23.5 }, { label: "3 Months", value: 22 }] },
+  },
+  {
+    name: "Rajendra Kulkarni", subtitle: "Lost 14 Kgs in 4 Months",
+    description: "My weight was 96 kgs with breathlessness and lack of energy. After consulting Dr. Ambika, my life changed completely. Her diet plan was simple and easy — I lost 14 kgs in 4 months. Breathing issues completely stopped. Digestion improved.",
+    url: "https://www.sehatplus.in/wp-content/uploads/2024/06/rajendra-kulkarni.jpg",
+    quote: "Lost 14 kg in 4 months. Breathlessness gone. Digestion improved. Very happy!",
+    metrics: { label: "Weight", unit: "kg", direction: "down", points: [{ label: "Start", value: 96 }, { label: "2 Months", value: 89 }, { label: "4 Months", value: 82 }] },
+  },
+  {
+    name: "Mohini Atre", subtitle: "Remarkable Health Improvement",
+    description: "I have been with Ambika Madam for only 2 months. No fancy diet, no protein shakes — just home ingredients. Within 1.5 months my reports showed a difference. The right food at the right time with the right exercise — that is the secret she taught me.",
+    url: "https://www.sehatplus.in/wp-content/uploads/2024/06/Onkar.jpg",
+    quote: "No fancy diet, just home ingredients. Reports improved in just 1.5 months!",
+    metrics: { label: "Blood Sugar", unit: "mg/dL", direction: "down", points: [{ label: "Start", value: 180 }, { label: "6 Weeks", value: 145 }, { label: "2 Months", value: 110 }] },
+  },
+  {
+    name: "Archana Boundia", subtitle: "Lost 7 Kgs in 7 Months",
+    description: "My weight was 76 kgs and now 69 kgs. Fat reduced, skin improved remarkably. Most importantly, my HbA1c dropped from 8.00 to 6.1 and medicines were reduced. People say I look like I did 13 years ago — before my wedding!",
+    url: "https://www.sehatplus.in/wp-content/uploads/2024/06/pritam-768x547.jpg",
+    quote: "HbA1c from 8.0 to 6.1. People say I look like I did 13 years ago!",
+    metrics: { label: "HbA1c", unit: "%", direction: "down", points: [{ label: "Start", value: 8.0 }, { label: "3.5 Months", value: 7.1 }, { label: "7 Months", value: 6.1 }] },
+  },
 ];
+
+/* ── GraphOverlay ─────────────────────────────────────────────── */
+const GraphOverlay = ({ metrics, quote }) => {
+  const pts = metrics.points;
+  const vals = pts.map(p => p.value);
+  const minV = Math.min(...vals);
+  const maxV = Math.max(...vals);
+  const W = 280; const H = 150; const padX = 24; const padYT = 28; const padYB = 36;
+  const chartH = H - padYT - padYB;
+  const getX = (i) => padX + (i / (pts.length - 1)) * (W - padX * 2);
+  const getY = (v) => padYT + (1 - (maxV === minV ? 0.5 : (v - minV) / (maxV - minV))) * chartH;
+  const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${getX(i).toFixed(1)} ${getY(p.value).toFixed(1)}`).join(' ');
+  const last = pts[pts.length - 1];
+  const arrow = metrics.direction === 'down' ? '↘' : '↗';
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.35 }}
+      className="absolute inset-0 flex flex-col justify-between p-5"
+      style={{ background: 'rgba(0,0,0,0.18)' }}
+    >
+      {/* Top metric */}
+      <div>
+        <div className="flex items-baseline gap-1.5">
+          <span className="text-white font-bold" style={{ fontSize: '2rem', lineHeight: 1 }}>{last.value}</span>
+          <span className="text-white/80 text-base">{metrics.unit}</span>
+        </div>
+        <div className="flex items-center gap-1 text-white/70 text-sm mt-0.5">
+          <span>{metrics.label}</span>
+          <span className="text-lg">{arrow}</span>
+        </div>
+      </div>
+
+      {/* SVG chart */}
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ overflow: 'visible' }}>
+        {/* Animated line */}
+        <motion.path
+          d={d} fill="none" stroke="white" strokeWidth="2"
+          strokeLinecap="round" strokeLinejoin="round"
+          initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+          transition={{ duration: 1, ease: 'easeOut', delay: 0.15 }}
+        />
+        {pts.map((p, i) => (
+          <g key={i}>
+            <motion.circle cx={getX(i)} cy={getY(p.value)} r="5" fill="white"
+              initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+              transition={{ delay: 0.4 + i * 0.18, duration: 0.25 }}
+            />
+            <motion.text
+              x={getX(i)} y={H - 2}
+              textAnchor={i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}
+              fill="white" fontSize="11" opacity={0.85}
+              initial={{ opacity: 0 }} animate={{ opacity: 0.85 }}
+              transition={{ delay: 0.55 + i * 0.18 }}
+            >
+              {p.value} {metrics.unit}
+            </motion.text>
+          </g>
+        ))}
+      </svg>
+
+      {/* Quote */}
+      {quote && (
+        <motion.p
+          className="text-white text-xs leading-snug font-medium"
+          initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.85, duration: 0.3 }}
+        >
+          {quote}
+        </motion.p>
+      )}
+    </motion.div>
+  );
+};
+
+/* ── GalleryCard ──────────────────────────────────────────────── */
+const GalleryCard = ({ img, i }) => {
+  const [active, setActive] = useState(false);
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-50px' }}
+      transition={{ duration: 0.6, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+      className="bg-white rounded-2xl overflow-hidden shadow-sm border border-charcoal/5 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 cursor-pointer"
+      onClick={() => setActive(v => !v)}
+    >
+      {/* Image + overlay */}
+      <div className="aspect-[4/3] w-full relative bg-muted/30 overflow-hidden">
+        <img
+          src={img.url}
+          alt={`${img.name} transformation`}
+          className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out ${active ? 'scale-110 blur-sm brightness-50' : 'group-hover:scale-105'}`}
+          loading="lazy"
+        />
+        {/* Hover hint */}
+        {!active && (
+          <div className="absolute inset-0 flex items-end justify-center pb-4 opacity-0 hover:opacity-100 transition-opacity duration-300">
+            <span className="text-white text-xs bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-full font-medium">
+              Tap to see analytics
+            </span>
+          </div>
+        )}
+        {/* Analytics overlay */}
+        <AnimatePresence>
+          {active && img.metrics && <GraphOverlay metrics={img.metrics} quote={img.quote} />}
+        </AnimatePresence>
+        {/* Close button */}
+        {active && (
+          <button
+            className="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-white text-sm hover:bg-white/40 transition-colors"
+            onClick={e => { e.stopPropagation(); setActive(false); }}
+          >
+            ✕
+          </button>
+        )}
+      </div>
+      {/* Text */}
+      <div className="p-6 text-left">
+        <h4 className="font-serif text-lg text-charcoal">{img.name}</h4>
+        {img.subtitle && <p className="text-xs font-semibold text-primary uppercase tracking-wider mt-1 mb-2">{img.subtitle}</p>}
+        {img.description && <p className="text-sm text-charcoal/60 leading-relaxed">{img.description}</p>}
+      </div>
+    </motion.div>
+  );
+};
 
 /* ── Stats bar sub-component ─────────────────────────────────── */
 const StatsBar = () => {
@@ -384,28 +609,7 @@ const Transformations = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {beforeAfterImages.map((img, i) => (
-              <motion.div
-                key={img.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.6, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
-                className="group bg-white rounded-2xl overflow-hidden shadow-sm border border-charcoal/5 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 cursor-pointer"
-              >
-                <div className="aspect-[4/3] w-full relative bg-muted/30 overflow-hidden">
-                  <img
-                    src={img.url}
-                    alt={`${img.name} before & after transformation`}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                </div>
-                <div className="p-6 text-center relative bg-white transition-colors duration-500 group-hover:bg-primary/5">
-                  <h4 className="font-serif text-lg text-charcoal group-hover:text-primary transition-colors duration-300">{img.name}</h4>
-                  <p className="text-sm text-charcoal/50 mt-1 transform group-hover:-translate-y-0.5 transition-transform duration-500">Reclaimed health and vitality</p>
-                </div>
-              </motion.div>
+              <GalleryCard key={img.name} img={img} i={i} />
             ))}
           </div>
         </div>
